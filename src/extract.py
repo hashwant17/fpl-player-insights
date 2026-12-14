@@ -32,4 +32,4 @@ df[number_columns] = df[number_columns].apply(pd.to_numeric)
 os.makedirs("data/processed", exist_ok=True)
 df.to_csv("data/processed/players.csv", index=False, encoding="utf-8-sig")
 
-print(df.sort_values("total_points", ascending=False).head(10))
+print(df.sort_values("total_points", ascending=False).head(10).to_string(index=False))
