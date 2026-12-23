@@ -1,5 +1,6 @@
-![Dashboard](docs/dashboard.png)
 # FPL Player Insights
+
+![Dashboard](docs/dashboard.png)
 
 Analysis of 2026/27 Fantasy Premier League players using the public FPL API: form, actual vs expected goals, and a simple points-prediction model.
 
