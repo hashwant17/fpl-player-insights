@@ -27,10 +27,15 @@ Analysis of 2026/27 Fantasy Premier League players using the public FPL API: for
 - The FPL API is unofficial and may change.
 
 ## Run it
-```
 python -m venv venv
 pip install -r requirements.txt
-python src/extract.py
-python src/history.py
-python src/form.py
-```
+python src/refresh.py        # downloads, validates and rebuilds everything
+streamlit run dashboard/app.py
+
+## Data pipeline
+- `refresh.py` checks which gameweeks have finished and skips the run if nothing is new
+- Raw API responses are saved as JSON in `data/raw`
+- History is merged by player and fixture, so reruns never create duplicates
+- Quality checks run before the file is replaced (missing IDs, duplicates, non-numeric points, row count drops, missing latest gameweek)
+- Failed requests are retried with a growing wait
+- Each run is recorded in `data/processed/refresh_log.csv`
